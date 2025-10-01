@@ -19,7 +19,15 @@ namespace APIWithMVC.Controllers
         {
             List<CandidateDbModel> list = db.GetList();
             return Ok(list);
-
         }
+
+        [System.Web.Http.HttpPost]
+        public  IHttpActionResult PostEmployee(CandidateDbModel candidateDb)
+        {
+            db.AddCandidate(candidateDb);
+            return Ok();
+        }
+
+
     }
 }

@@ -31,5 +31,18 @@ namespace APIWithMVC.Models
 
             return candidateDbModels;
         }
+
+        public void AddCandidate(CandidateDbModel dbModel)
+        {
+            SqlConnection con=new SqlConnection(connection);
+            SqlCommand cmd = new SqlCommand("AddCandidateData", con);
+            cmd.CommandType=CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Name", dbModel.Name);
+            cmd.Parameters.AddWithValue("@Email", dbModel.Email);
+            con.Open();
+            cmd.ExecuteReader();
+            con.Close();
+
+        }
     }
 }
