@@ -28,3 +28,14 @@ AS
 begin
 Insert into Candidate(Name,Email)values(@Name,@Email)
 end
+
+Create procedure UpdateCandidate
+(
+@Id bigint,
+@Name nvarchar(50),
+@Email nvarchar(50)
+)
+as
+begin
+Update Candidate Set Name=@Name,Email=@Email where Id=@Id
+end

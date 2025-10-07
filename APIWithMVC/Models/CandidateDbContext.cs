@@ -12,6 +12,19 @@ namespace APIWithMVC.Models
     {
         string connection=ConfigurationManager.ConnectionStrings["myConnection"].ConnectionString;
 
+        public void UpdateCandidate(CandidateDbModel candidateDbModel,int id)
+        {
+            SqlConnection con = new SqlConnection(connection);
+            SqlCommand cmd = new SqlCommand("",con);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Id", id);
+            cmd.Parameters.AddWithValue("@Name", candidateDbModel.Name);
+            cmd.Parameters.AddWithValue("@Email", candidateDbModel.Email);
+            con.Open();
+            cmd.ExecuteNonQuery();
+            con.Close();
+        }
+        
         public List<CandidateDbModel> GetList()
         {
             List<CandidateDbModel> candidateDbModels = new List<CandidateDbModel>();

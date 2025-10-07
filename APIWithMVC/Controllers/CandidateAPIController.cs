@@ -28,6 +28,13 @@ namespace APIWithMVC.Controllers
             return Ok();
         }
 
+        [System.Web.Http.HttpPut]
+        public IHttpActionResult PutCandidate(CandidateDbModel candidate,int ID)
+        {
+            db.UpdateCandidate(candidate,ID);
+            return Ok();
+        }
+
 
     }
 }
